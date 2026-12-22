@@ -32,6 +32,31 @@ class Publication extends Model
             ->orderByPivot('author_order');
     }
 
+    public static function typeLabels(): array
+    {
+        return [
+            'jurnal' => 'Jurnal Ilmiah',
+            'prosiding' => 'Prosiding',
+            'buku' => 'Buku Ajar',
+            'tesis' => 'Tesis Magister',
+        ];
+    }
+
+    public static function typeLabel(?string $type): string
+    {
+        return self::typeLabels()[$type] ?? ucfirst((string) $type);
+    }
+
+    public static function typeVariant(?string $type): string
+    {
+        return match ($type) {
+            'prosiding' => 'success',
+            'buku' => 'warning',
+            'tesis' => 'neutral',
+            default => 'primary',
+        };
+    }
+
     public function scopePublished(Builder $query): Builder
     {
         return $query->where('is_published', true);
