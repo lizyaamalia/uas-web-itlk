@@ -1,0 +1,49 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+
+class Researcher extends Model
+{
+    protected $fillable = [
+        'study_program_id',
+        'name',
+        'slug',
+        'nidn',
+        'position',
+        'email',
+        'expertise',
+        'bio',
+        'photo',
+    ];
+
+    public function studyProgram(): BelongsTo
+    {
+        return $this->belongsTo(StudyProgram::class);
+    }
+
+    public function publications(): BelongsToMany
+    {
+        return $this->belongsToMany(Publication::class, 'publication_researcher')
+            ->withPivot('author_order')
+            ->orderByPivot('author_order');
+    }
+
+    public function scopeSearch(Builder $query, ?string $term): Builder
+    {
+        $term = trim((string) $term);
+
+        if ($term === '') {
+            return $query;
+        }
+
+        return $query->where(function (Builder $q) use ($term) {
+            $q->whereLike('name', "%{$term}%")
+                ->orWhereLike('expertise', "%{$term}%");
+        });
+    }
+}
