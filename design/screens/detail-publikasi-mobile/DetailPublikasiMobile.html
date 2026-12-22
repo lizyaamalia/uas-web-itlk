@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Publikasi Mobile — Institut Teknologi Lentera Khatulistiwa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Mobile Navbar -->
+    <header class="sticky top-0 z-40 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="#" class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">school</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-primary leading-tight" data-design-text-token="title-md">ITLK</span>
+            <span class="font-body text-body-sm text-on-surface-variant leading-tight" data-design-text-token="body-sm">Lentera Khatulistiwa</span>
+          </div>
+        </a>
+        <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-nav-drawer" class="inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-surface-container-lowest text-on-surface border border-outline-variant cursor-pointer">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+      </div>
+      <nav id="mobile-nav-drawer" hidden aria-label="Navigasi mobile" class="bg-surface-container-lowest border-t border-outline-variant px-gutter-md py-gutter-md flex flex-col gap-gutter-xs">
+        <a href="#" class="px-3 py-2.5 rounded-DEFAULT text-on-surface font-label text-label-lg" data-design-text-token="label-lg">Beranda</a>
+        <a href="#" aria-current="page" class="px-3 py-2.5 rounded-DEFAULT bg-primary-container text-on-primary-container font-label text-label-lg" data-design-text-token="label-lg">Publikasi</a>
+        <a href="#" class="px-3 py-2.5 rounded-DEFAULT text-on-surface font-label text-label-lg" data-design-text-token="label-lg">Dosen Peneliti</a>
+        <a href="#" class="px-3 py-2.5 rounded-DEFAULT text-on-surface font-label text-label-lg" data-design-text-token="label-lg">Berita Kampus</a>
+        <a href="#" class="px-3 py-2.5 rounded-DEFAULT text-on-surface font-label text-label-lg" data-design-text-token="label-lg">Pengumuman</a>
+      </nav>
+    </header>
+
+    <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-md">
+      <a href="#" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-primary" data-design-text-token="label-md">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+        <span>Kembali ke Publikasi</span>
+      </a>
+
+      <article class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter-md flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container">
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Jurnal</span>
+          </span>
+          <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">2026 • Sinta 1</span>
+        </div>
+
+        <h1 class="font-headline text-headline-lg-mobile text-on-surface text-balance" data-design-text-token="headline-lg-mobile">
+          Optimasi Jaringan Cerdas Berbasis Edge Computing untuk Pemantauan Gambut
+        </h1>
+
+        <!-- Penulis -->
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Penulis</span>
+          <div class="flex flex-wrap gap-gutter-xs">
+            <a href="#" class="inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded-DEFAULT bg-surface border border-outline-variant">
+              <img src="../../images/dosen_ratna.jpg" alt="Dr. Ratna Sari, M.Kom." class="w-6 h-6 rounded-full object-cover">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Dr. Ratna Sari, M.Kom.</span>
+            </a>
+            <a href="#" class="inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded-DEFAULT bg-surface border border-outline-variant">
+              <img src="../../images/dosen_aditya.jpg" alt="Ir. Bagus Pratama, M.T." class="w-6 h-6 rounded-full object-cover">
+              <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Ir. Bagus Pratama, M.T.</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Tombol DOI & Unduh PDF -->
+        <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+          <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-4 py-3 rounded-DEFAULT bg-primary text-on-primary cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">download</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Unduh PDF (2,4 MB)</span>
+          </button>
+          <a href="#" class="w-full inline-flex items-center justify-center gap-gutter-sm px-4 py-2.5 rounded-DEFAULT bg-surface-container-lowest text-primary border border-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Buka Tautan DOI</span>
+          </a>
+        </div>
+
+        <!-- Abstrak -->
+        <section class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Abstrak</h2>
+          <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+            Pemantauan tinggi muka air tanah lahan gambut di wilayah khatulistiwa sering menghadapi kendala keterbatasan jaringan seluler. Penelitian ini merancang arsitektur LoRaWAN dan node edge computing berdaya rendah untuk agregasi data lokal.
+          </p>
+          <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+            Uji lapangan selama enam bulan menunjukkan penghematan energi baterai hingga 38,5% dengan akurasi deteksi risiko kekeringan mencapai 94,8%.
+          </p>
+        </section>
+
+        <!-- Venue & DOI -->
+        <dl class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-outline-variant">
+          <div class="flex flex-col">
+            <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Venue</dt>
+            <dd class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Jurnal Nasional Teknik Informatika &amp; Sistem Cerdas, Vol. 12 No. 3</dd>
+          </div>
+          <div class="flex flex-col">
+            <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">DOI</dt>
+            <dd class="font-mono text-mono-sm text-primary" data-design-text-token="mono-sm">10.5123/itlk.2026.014</dd>
+          </div>
+        </dl>
+      </article>
+    </main>
+
+    <!-- Mobile Footer -->
+    <footer class="bg-primary text-on-primary px-gutter-md py-gutter-xl flex flex-col gap-gutter-lg">
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded-md bg-accent text-on-accent flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+          </div>
+          <span class="font-title text-title-md text-on-primary" data-design-text-token="title-md">ITLK Pontianak</span>
+        </div>
+        <p class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">Jl. Lentera Khatulistiwa No. 18, Pontianak 78124 • humas@itlk.ac.id</p>
+      </div>
+      <div class="grid grid-cols-2 gap-gutter-md border-t border-primary-hover pt-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-primary" data-design-text-token="label-md">Portal</span>
+          <a href="#" class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">Publikasi</a>
+          <a href="#" class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">Direktori Dosen</a>
+          <a href="#" class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">Program Studi</a>
+        </div>
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-primary" data-design-text-token="label-md">Informasi</span>
+          <a href="#" class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">Berita Kampus</a>
+          <a href="#" class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">Pengumuman</a>
+          <a href="#" class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">Portal Admin</a>
+        </div>
+      </div>
+      <p class="font-body text-body-sm text-primary-container border-t border-primary-hover pt-gutter-md" data-design-text-token="body-sm">&copy; 2026 Institut Teknologi Lentera Khatulistiwa.</p>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      const btn = document.getElementById('mobile-menu-btn');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (btn && drawer) {
+        btn.addEventListener('click', function () {
+          const isHidden = drawer.hasAttribute('hidden');
+          if (isHidden) { drawer.removeAttribute('hidden'); btn.setAttribute('aria-expanded', 'true'); }
+          else { drawer.setAttribute('hidden', ''); btn.setAttribute('aria-expanded', 'false'); }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

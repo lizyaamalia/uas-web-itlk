@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Admin &amp; CRUD Publikasi — Institut Teknologi Lentera Khatulistiwa</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Admin Bar -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-md">
+          <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">admin_panel_settings</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-title text-title-md text-primary" data-design-text-token="title-md">Portal Admin Riset ITLK</span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Manajemen Repositori Publikasi Ilmiah</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button id="show-login-btn" type="button" class="px-3.5 py-2 rounded-DEFAULT bg-surface-container-low text-on-surface font-label text-label-md cursor-pointer" data-design-text-token="label-md">Tampilan Login</button>
+          <button id="show-crud-btn" type="button" class="px-3.5 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer" data-design-text-token="label-md">Dashboard CRUD</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-gutter-xl bg-surface">
+      <div class="max-w-7xl mx-auto px-gutter-xl flex flex-col gap-gutter-xl">
+
+        <!-- 1. Login Admin Card (Toggleable) -->
+        <section id="admin-login-section" hidden class="max-w-md mx-auto w-full bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs text-center">
+            <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Masuk Admin</h1>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Gunakan akun staf LPPM ITLK untuk mengelola data publikasi.</p>
+          </div>
+          <form class="flex flex-col gap-gutter-md" onsubmit="return false;">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email Institusi</span>
+              <input type="email" value="admin.lppm@itlk.ac.id" class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+            </label>
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Kata Sandi</span>
+              <input type="password" value="••••••••••••" class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+            </label>
+            <button id="login-submit-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center px-5 py-3 rounded-DEFAULT bg-primary text-on-primary hover:bg-primary-hover cursor-pointer">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Masuk ke Dashboard</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- 2. CRUD Publikasi Dashboard (Tabel + Form Pilihan Banyak Penulis) -->
+        <section id="admin-crud-section" class="grid grid-cols-12 gap-gutter-xl items-start">
+          <!-- Tabel Publikasi (7 kolom) -->
+          <div class="col-span-7 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm overflow-hidden flex flex-col">
+            <div class="p-gutter-lg border-b border-outline-variant flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Daftar Publikasi</h2>
+              <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">4 entri aktif</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-surface-container-low border-b border-outline-variant">
+                  <tr>
+                    <th class="px-4 py-3 font-label text-label-md text-on-surface" data-design-text-token="label-md">Judul &amp; Penulis</th>
+                    <th class="px-4 py-3 font-label text-label-md text-on-surface" data-design-text-token="label-md">Jenis</th>
+                    <th class="px-4 py-3 font-label text-label-md text-on-surface" data-design-text-token="label-md">Tahun</th>
+                    <th class="px-4 py-3 font-label text-label-md text-on-surface text-right" data-design-text-token="label-md">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="crud-table-body" class="divide-y divide-outline-variant">
+                  <tr>
+                    <td class="px-4 py-3">
+                      <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Optimasi Jaringan Cerdas Edge Computing</p>
+                      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Dr. Ratna Sari, Ir. Bagus Pratama</p>
+                    </td>
+                    <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Jurnal</span></td>
+                    <td class="px-4 py-3 font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">2026</td>
+                    <td class="px-4 py-3 text-right">
+                      <button type="button" class="font-label text-label-md text-primary hover:text-primary-hover mr-2 cursor-pointer" data-design-text-token="label-md">Edit</button>
+                      <button type="button" class="font-label text-label-md text-error cursor-pointer" data-design-text-token="label-md">Hapus</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3">
+                      <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Prediksi Beban Mikrogrid Hibrida Surya</p>
+                      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Dr. Aditya Nugraha, Siti Aminah</p>
+                    </td>
+                    <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-info-container text-on-info-container font-label text-label-sm" data-design-text-token="label-sm">Prosiding</span></td>
+                    <td class="px-4 py-3 font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">2026</td>
+                    <td class="px-4 py-3 text-right">
+                      <button type="button" class="font-label text-label-md text-primary hover:text-primary-hover mr-2 cursor-pointer" data-design-text-token="label-md">Edit</button>
+                      <button type="button" class="font-label text-label-md text-error cursor-pointer" data-design-text-token="label-md">Hapus</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-4 py-3">
+                      <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Geoteknik Lahan Basah Tropis</p>
+                      <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Prof. Dr. Ir. Bambang Kusuma</p>
+                    </td>
+                    <td class="px-4 py-3"><span class="inline-flex whitespace-nowrap px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">Buku Ajar</span></td>
+                    <td class="px-4 py-3 font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">2025</td>
+                    <td class="px-4 py-3 text-right">
+                      <button type="button" class="font-label text-label-md text-primary hover:text-primary-hover mr-2 cursor-pointer" data-design-text-token="label-md">Edit</button>
+                      <button type="button" class="font-label text-label-md text-error cursor-pointer" data-design-text-token="label-md">Hapus</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Form Tambah/Edit Publikasi dengan Pilihan Banyak Penulis (5 kolom) -->
+          <div class="col-span-5 bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Tambah / Edit Publikasi</h2>
+            <form class="flex flex-col gap-gutter-md" onsubmit="return false;">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Judul Publikasi</span>
+                <input type="text" placeholder="Masukkan judul lengkap karya ilmiah" class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+              </label>
+
+              <div class="grid grid-cols-2 gap-gutter-md">
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Jenis</span>
+                  <select class="w-full rounded-DEFAULT bg-surface border border-outline-variant text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+                    <option>Jurnal</option>
+                    <option>Prosiding</option>
+                    <option>Buku Ajar</option>
+                    <option>Tesis</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Tahun</span>
+                  <input type="number" value="2026" class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline-variant text-on-surface font-body text-body-md tabular-nums focus:border-primary focus:ring-primary">
+                </label>
+              </div>
+
+              <!-- Pilihan Banyak Penulis (Multi-Author Selector) -->
+              <fieldset class="flex flex-col gap-gutter-xs">
+                <legend class="font-label text-label-md text-on-surface mb-gutter-xs" data-design-text-token="label-md">Pilih Penulis (Bisa Lebih dari Satu)</legend>
+                <div class="bg-surface rounded-DEFAULT border border-outline-variant p-gutter-sm flex flex-col gap-gutter-xs max-h-40 overflow-y-auto">
+                  <label class="flex items-center gap-gutter-sm p-1.5 rounded-sm hover:bg-surface-container-low cursor-pointer">
+                    <input type="checkbox" checked class="rounded-sm border-outline-variant text-primary focus:ring-primary">
+                    <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Dr. Ratna Sari, M.Kom. (Teknik Informatika)</span>
+                  </label>
+                  <label class="flex items-center gap-gutter-sm p-1.5 rounded-sm hover:bg-surface-container-low cursor-pointer">
+                    <input type="checkbox" checked class="rounded-sm border-outline-variant text-primary focus:ring-primary">
+                    <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Ir. Bagus Pratama, M.T. (Teknik Informatika)</span>
+                  </label>
+                  <label class="flex items-center gap-gutter-sm p-1.5 rounded-sm hover:bg-surface-container-low cursor-pointer">
+                    <input type="checkbox" class="rounded-sm border-outline-variant text-primary focus:ring-primary">
+                    <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Dr. Aditya Nugraha, M.Eng. (Teknik Elektro)</span>
+                  </label>
+                  <label class="flex items-center gap-gutter-sm p-1.5 rounded-sm hover:bg-surface-container-low cursor-pointer">
+                    <input type="checkbox" class="rounded-sm border-outline-variant text-primary focus:ring-primary">
+                    <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Prof. Dr. Ir. Bambang Kusuma (Teknik Sipil)</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">DOI / ISBN</span>
+                <input type="text" placeholder="10.5123/itlk.2026.xxx" class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-outline-variant text-on-surface font-mono text-mono-sm focus:border-primary focus:ring-primary">
+              </label>
+
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center px-5 py-3 rounded-DEFAULT bg-primary text-on-primary hover:bg-primary-hover cursor-pointer">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Simpan Publikasi</span>
+              </button>
+            </form>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+  <script>
+    (function () {
+      const loginSec = document.getElementById('admin-login-section');
+      const crudSec = document.getElementById('admin-crud-section');
+      const btnLogin = document.getElementById('show-login-btn');
+      const btnCrud = document.getElementById('show-crud-btn');
+      const submitLogin = document.getElementById('login-submit-btn');
+
+      function showLogin() {
+        loginSec.removeAttribute('hidden');
+        crudSec.setAttribute('hidden', '');
+        btnLogin.className = 'px-3.5 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer';
+        btnCrud.className = 'px-3.5 py-2 rounded-DEFAULT bg-surface-container-low text-on-surface font-label text-label-md cursor-pointer';
+      }
+      function showCrud() {
+        crudSec.removeAttribute('hidden');
+        loginSec.setAttribute('hidden', '');
+        btnCrud.className = 'px-3.5 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-md cursor-pointer';
+        btnLogin.className = 'px-3.5 py-2 rounded-DEFAULT bg-surface-container-low text-on-surface font-label text-label-md cursor-pointer';
+      }
+      btnLogin.addEventListener('click', showLogin);
+      btnCrud.addEventListener('click', showCrud);
+      submitLogin.addEventListener('click', showCrud);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card — ITLK Academic Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body p-8 max-w-5xl mx-auto">
+
+  <header class="mb-12">
+    <h1 class="font-headline text-headline-lg text-on-surface mb-2">Card</h1>
+    <p class="font-body text-body-md text-on-surface-variant">
+      Wadah informasi modular bersudut membulat untuk berita kampus, program studi, fasilitas, dan kartu publikasi ilmiah.
+    </p>
+  </header>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">elevated</h2>
+    <p class="font-body text-body-sm text-on-surface-variant mb-6">
+      Kartu informasi standar dengan latar putih bersih, garis tepi halus, dan bayangan ringan untuk konten berita atau fasilitas.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-elevated -->
+      <article
+        data-component-id="card-elevated"
+        data-component-type="card"
+        data-component-variant="elevated"
+        class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm overflow-hidden flex flex-col"
+      >
+        <div class="h-44 bg-surface-container-low flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-lg text-outline" aria-hidden="true">science</span>
+        </div>
+        <div class="p-gutter-lg flex flex-col gap-gutter-sm flex-1">
+          <header class="flex flex-col gap-gutter-xs">
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">18 Desember 2026</p>
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Laboratorium Komputasi Awan &amp; AI</h3>
+          </header>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Fasilitas riset terpadu dengan klaster GPU untuk pengembangan kecerdasan buatan dan pemrosesan data skala besar.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">action</h2>
+    <p class="font-body text-body-sm text-on-surface-variant mb-6">
+      Kartu dengan baris aksi eksplisit di bagian bawah, cocok untuk kartu publikasi atau pengumuman dengan tautan lanjut.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-action -->
+      <article
+        data-component-id="card-action"
+        data-component-type="card"
+        data-component-variant="action"
+        class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter-lg flex flex-col justify-between gap-gutter-md"
+      >
+        <div class="flex flex-col gap-gutter-sm">
+          <header class="flex flex-col gap-gutter-xs">
+            <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Optimasi Jaringan Cerdas Berbasis Edge Computing</h3>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Dr. Ratna Sari, M.Kom. • 2026</p>
+          </header>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Analisis efisiensi latensi pada node komputasi tepi untuk pemantauan lingkungan real-time di wilayah khatulistiwa.
+          </p>
+        </div>
+        <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+          <span class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">DOI: 10.5123/itlk.2026.014</span>
+          <a href="#" class="font-label text-label-lg text-primary hover:text-primary-hover" data-design-text-token="label-lg">Lihat Detail</a>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-12">
+    <h2 class="font-headline text-headline-md text-on-surface mb-2">interactive</h2>
+    <p class="font-body text-body-sm text-on-surface-variant mb-6">
+      Kartu yang seluruh permukaannya dapat diklik untuk membuka halaman program studi atau profil dosen.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-interactive -->
+      <a
+        href="#"
+        data-component-id="card-interactive"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-sm hover:border-primary hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change"
+      >
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">S1 Teknik Informatika</h3>
+          <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">arrow_forward</span>
+        </header>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Fokus pada rekayasa perangkat lunak, kecerdasan buatan, dan keamanan siber terapan.
+        </p>
+      </a>
+
+      <!-- COMPONENT: card-interactive-2 -->
+      <div
+        role="button"
+        tabindex="0"
+        data-component-id="card-interactive-2"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="bg-surface-container-lowest rounded-lg border border-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-sm hover:border-primary hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change cursor-pointer"
+      >
+        <header class="flex flex-col gap-gutter-xs">
+          <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Filter Cepat Tahun 2026</h3>
+          <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">48 publikasi terbaru</p>
+        </header>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Klik untuk menyaring daftar publikasi ilmiah berdasarkan tahun terbit terkini.
+        </p>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>
