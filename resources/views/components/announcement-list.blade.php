@@ -1,10 +1,12 @@
-@props(['announcements', 'title' => 'Daftar Pengumuman', 'subtitle' => 'Edaran dan jadwal resmi akademik.', 'showBody' => true])
+@props(['announcements', 'title' => 'Daftar Pengumuman', 'subtitle' => 'Edaran dan jadwal resmi akademik.', 'showBody' => true, 'showHeading' => true])
 
 <div class="flex flex-col gap-gutter-lg">
-    <div class="flex flex-col gap-gutter-xs">
-        <h2 class="font-headline text-headline-md text-on-surface">{{ $title }}</h2>
-        <p class="font-body text-body-md text-on-surface-variant">{{ $subtitle }}</p>
-    </div>
+    @if ($showHeading)
+        <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md text-on-surface">{{ $title }}</h2>
+            <p class="font-body text-body-md text-on-surface-variant">{{ $subtitle }}</p>
+        </div>
+    @endif
     <div class="bg-surface-container-lowest rounded-lg md:rounded-xl border border-outline-variant shadow-sm divide-y divide-outline-variant">
         @forelse ($announcements as $item)
             <div class="p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-xs hover:bg-surface-container-low transition-colors duration-150 ease-state-change">

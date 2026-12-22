@@ -1,5 +1,6 @@
+@php($label = $label ?? 'Navigasi halaman')
 @if ($paginator->hasPages())
-    <nav role="navigation" aria-label="Navigasi halaman berita" class="flex flex-col gap-gutter-md">
+    <nav role="navigation" aria-label="{{ $label }}" class="flex flex-col gap-gutter-md">
         <div class="flex md:hidden items-center justify-between gap-gutter-sm">
             @if ($paginator->onFirstPage())
                 <span class="inline-flex items-center gap-gutter-xs px-4 py-2 rounded-md bg-surface-container text-outline opacity-70 font-label text-label-md" aria-disabled="true">
