@@ -9,8 +9,11 @@ use App\Models\Page;
 use App\Models\Publication;
 use App\Models\Researcher;
 use App\Models\StudyProgram;
+use App\Models\User;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
+use RuntimeException;
 
 class DatabaseSeeder extends Seeder
 {
@@ -169,5 +172,19 @@ class DatabaseSeeder extends Seeder
         foreach ($pages as $key => $content) {
             Page::updateOrCreate(['key' => $key], ['content' => $content]);
         }
+
+        $adminPassword = env('ADMIN_PASSWORD');
+
+        if (! filled($adminPassword)) {
+            throw new RuntimeException('ADMIN_PASSWORD wajib diisi di .env sebelum menjalankan seeder.');
+        }
+
+        User::updateOrCreate(
+            ['email' => env('ADMIN_EMAIL', 'admin.lppm@itlk.ac.id')],
+            [
+                'name' => env('ADMIN_NAME', 'Admin LPPM ITLK'),
+                'password' => Hash::make($adminPassword),
+            ],
+        );
     }
 }

@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\Admin\AdminAuthController;
+use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NewsController;
@@ -15,3 +17,17 @@ Route::get('/publikasi', [PublicationController::class, 'index'])->name('publica
 Route::get('/publikasi/{publication:slug}', [PublicationController::class, 'show'])->name('publications.show');
 Route::get('/peneliti', [ResearcherController::class, 'index'])->name('researchers.index');
 Route::get('/peneliti/{researcher:slug}', [ResearcherController::class, 'show'])->name('researchers.show');
+
+Route::prefix('admin')->name('admin.')->group(function () {
+    Route::middleware('guest')->group(function () {
+        Route::get('/login', [AdminAuthController::class, 'create'])->name('login');
+        Route::post('/login', [AdminAuthController::class, 'store'])
+            ->middleware('throttle:6,1')
+            ->name('login.store');
+    });
+
+    Route::middleware('auth')->group(function () {
+        Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
+        Route::post('/logout', [AdminAuthController::class, 'destroy'])->name('logout');
+    });
+});
