@@ -46,4 +46,15 @@ class Researcher extends Model
                 ->orWhereLike('expertise', "%{$term}%");
         });
     }
+
+    public function scopeFilter(Builder $query, array $filters): Builder
+    {
+        if (! empty($filters['prodi'])) {
+            $query->whereHas('studyProgram', function (Builder $p) use ($filters) {
+                $p->where('slug', $filters['prodi']);
+            });
+        }
+
+        return $query;
+    }
 }
