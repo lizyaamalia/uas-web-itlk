@@ -1,58 +1,148 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Portal Akademik LPPM — Institut Teknologi Lentera Khatulistiwa (ITLK)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Portal resmi Institut Teknologi Lentera Khatulistiwa (ITLK) yang menampilkan profil kampus, publikasi ilmiah dan riset dosen yang dapat dicari, berita, pengumuman, program studi, serta fasilitas kampus. Proyek ini dibuat untuk memenuhi tugas UAS mata kuliah **Interaksi Manusia dan Komputer (IMK)**.
 
-## About Laravel
+Institusi dan seluruh isi data pada proyek ini bersifat fiktif (data contoh).
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Teknologi yang Digunakan
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+| Komponen | Versi / Keterangan |
+|---|---|
+| PHP | `^8.3` |
+| Laravel | `^13.17` |
+| Blade | Template engine antarmuka |
+| Tailwind CSS | `^4.0` (via `@tailwindcss/vite`) |
+| Vite | `^8.0` |
+| Alpine.js | `^3.17` |
+| MySQL | Database lokal (produksi: PostgreSQL Supabase) |
+| PHPUnit | `^12.5` untuk pengujian otomatis |
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Fitur Utama
 
-## Learning Laravel
+### Halaman Publik
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+- **Beranda** (`/`) — hero, sambutan rektor, berita terbaru, pengumuman terbaru, visi & misi, program studi, fasilitas, dan publikasi terbaru.
+- **Publikasi** (`/publikasi`) — daftar publikasi dengan pencarian kata kunci serta filter tahun, jenis, dan program studi; halaman detail (`/publikasi/{slug}`).
+- **Dosen Peneliti** (`/peneliti`) — daftar dosen peneliti dengan pencarian dan filter; halaman profil (`/peneliti/{slug}`) berisi bidang riset dan daftar publikasi.
+- **Berita** (`/berita`) — daftar berita dengan paginasi dan halaman detail (`/berita/{slug}`).
+- **Pengumuman** (`/pengumuman`) — daftar pengumuman terurut berdasarkan tanggal.
+- **Program Studi** — informasi program studi yang ditampilkan di beranda.
+- **Fasilitas** — informasi fasilitas kampus yang ditampilkan di beranda.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Panel Admin (`/admin`)
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+- **Autentikasi** — login admin dengan proteksi rate limit, seluruh rute `/admin` dilindungi middleware `auth` (tidak ada registrasi publik).
+- **CRUD lengkap untuk 6 entitas**:
+  1. Publikasi
+  2. Dosen Peneliti
+  3. Berita
+  4. Pengumuman
+  5. Program Studi
+  6. Fasilitas
+- Setiap modul dilengkapi **pencarian** (`whereLike`, kompatibel MySQL & PostgreSQL), **pagination** (10 data per halaman), validasi input, dan **upload gambar ke disk `public`** (foto peneliti, gambar berita, gambar fasilitas).
+- Dashboard admin menampilkan ringkasan data.
 
-## Agentic Development
+## Panduan Instalasi & Menjalankan Secara Lokal
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Pastikan PHP 8.3+, Composer, Node.js, dan MySQL sudah terpasang.
+
+1. **Clone repositori dan masuk ke folder proyek**
+
+   ```bash
+   git clone <url-repositori>
+   cd UAS_Web_Project3_Lizya-FINAL
+   ```
+
+2. **Install dependensi PHP dan JavaScript**
+
+   ```bash
+   composer install
+   npm install
+   ```
+
+3. **Salin file environment dan sesuaikan konfigurasi database**
+
+   ```bash
+   copy .env.example .env
+   ```
+
+   Buka `.env`, atur koneksi database MySQL:
+
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=nama_database_anda
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+
+   Lalu isi akun admin yang akan dibuat seeder (wajib diisi, seeder akan gagal jika kosong):
+
+   ```env
+   ADMIN_NAME="Admin LPPM ITLK"
+   ADMIN_EMAIL=admin.lppm@itlk.ac.id
+   ADMIN_PASSWORD=ITLKAdmin2026!
+   ```
+
+4. **Generate application key**
+
+   ```bash
+   php artisan key:generate
+   ```
+
+5. **Jalankan migrasi dan seeder**
+
+   ```bash
+   php artisan migrate --seed
+   ```
+
+6. **Buat symbolic link storage** (agar gambar yang diunggah ke disk `public` dapat diakses)
+
+   ```bash
+   php artisan storage:link
+   ```
+
+7. **Build aset frontend** (atau gunakan `npm run dev` untuk mode pengembangan)
+
+   ```bash
+   npm run build
+   ```
+
+8. **Jalankan server lokal**
+
+   ```bash
+   php artisan serve
+   ```
+
+   Buka `http://127.0.0.1:8000` di browser. Panel admin tersedia di `http://127.0.0.1:8000/admin`.
+
+## Akun Login Admin Demo
+
+Akun admin dibuat melalui `database/seeders/DatabaseSeeder.php` berdasarkan nilai `ADMIN_EMAIL` dan `ADMIN_PASSWORD` di `.env`.
+
+| Field | Nilai |
+|---|---|
+| URL Login | `/admin/login` |
+| Email | `admin.lppm@itlk.ac.id` |
+| Password | `ITLKAdmin2026!` |
+
+> Pastikan nilai `ADMIN_EMAIL` dan `ADMIN_PASSWORD` pada `.env` lokal sama dengan kredensial di atas sebelum menjalankan `php artisan migrate --seed`.
+
+## Menjalankan Pengujian Otomatis
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+php artisan test
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Hasil terakhir: **53 tes lulus dengan 364 assertion** (mencakup halaman publik, pencarian/filter, autentikasi admin, serta CRUD keenam entitas admin).
 
-## Contributing
+## Struktur Singkat
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+- `routes/web.php` — definisi rute publik dan admin.
+- `app/Http/Controllers/` — controller halaman publik.
+- `app/Http/Controllers/Admin/` — controller panel admin (CRUD, auth, dashboard).
+- `app/Http/Requests/` — validasi Form Request.
+- `resources/views/` — tampilan Blade (publik dan admin).
+- `database/migrations/` & `database/seeders/` — skema dan data contoh.
+- `tests/Feature/` — pengujian fitur.
