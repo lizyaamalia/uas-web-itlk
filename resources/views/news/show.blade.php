@@ -23,7 +23,7 @@
 
                 @if ($news->image)
                     <img
-                        src="/{{ $news->image }}"
+                        src="{{ $news->image_url }}"
                         alt="{{ $news->title }}"
                         class="w-full h-48 md:h-80 object-cover rounded-md md:rounded-lg border border-outline-variant"
                     >

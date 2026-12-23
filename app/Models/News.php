@@ -18,4 +18,28 @@ class News extends Model
     {
         return (string) Str::of($this->body)->split('/\n\n/')->first();
     }
+
+    public function getImageUrlAttribute(): ?string
+    {
+        return self::resolveImageUrl($this->image);
+    }
+
+    public static function resolveImageUrl(?string $path): ?string
+    {
+        $path = trim((string) $path);
+
+        if ($path === '') {
+            return null;
+        }
+
+        if (Str::startsWith($path, ['http://', 'https://'])) {
+            return $path;
+        }
+
+        if (Str::startsWith($path, ['/', 'images/'])) {
+            return asset($path);
+        }
+
+        return asset('storage/'.$path);
+    }
 }

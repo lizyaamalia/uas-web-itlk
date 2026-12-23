@@ -1,7 +1,7 @@
 @props(['news', 'cta' => 'Baca Selengkapnya'])
 <x-card variant="elevated" class="h-full">
     @if ($news->image)
-        <img src="/{{ $news->image }}" alt="{{ $news->title }}" class="w-full h-40 md:h-48 object-cover">
+        <img src="{{ $news->image_url }}" alt="{{ $news->title }}" class="w-full h-40 md:h-48 object-cover">
     @endif
     <div class="p-gutter-md md:p-gutter-lg flex flex-col gap-gutter-sm flex-1 justify-between">
         <div class="flex flex-col gap-gutter-xs">

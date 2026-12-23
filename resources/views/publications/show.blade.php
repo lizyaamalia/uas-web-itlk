@@ -29,7 +29,7 @@
                             @foreach ($publication->researchers as $researcher)
                                 <a href="/peneliti/{{ $researcher->slug }}" class="inline-flex items-center gap-gutter-xs md:gap-gutter-sm px-2.5 md:px-3 py-1 md:py-1.5 rounded-md bg-surface border border-outline-variant hover:border-primary">
                                     @if ($researcher->photo)
-                                        <img src="/{{ $researcher->photo }}" alt="{{ $researcher->name }}" class="w-6 h-6 md:w-7 md:h-7 rounded-full object-cover">
+                                        <img src="{{ $researcher->photo_url }}" alt="{{ $researcher->name }}" class="w-6 h-6 md:w-7 md:h-7 rounded-full object-cover">
                                     @endif
                                     <span class="font-label text-label-sm md:text-label-md text-primary">{{ $researcher->name }}</span>
                                 </a>

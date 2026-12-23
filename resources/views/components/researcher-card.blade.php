@@ -14,7 +14,7 @@
     <div class="flex flex-col gap-gutter-sm md:gap-gutter-md">
         <div class="flex items-center gap-gutter-md">
             @if ($researcher->photo)
-                <img src="/{{ $researcher->photo }}" alt="{{ $researcher->name }}" class="w-16 h-16 md:w-20 md:h-20 rounded-full object-cover border border-outline-variant shrink-0">
+                <img src="{{ $researcher->photo_url }}" alt="{{ $researcher->name }}" class="w-16 h-16 md:w-20 md:h-20 rounded-full object-cover border border-outline-variant shrink-0">
             @else
                 <span class="w-16 h-16 md:w-20 md:h-20 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center border border-outline-variant shrink-0">
                     <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">person</span>

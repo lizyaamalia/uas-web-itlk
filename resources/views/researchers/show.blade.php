@@ -14,7 +14,7 @@
             <div class="bg-surface-container-lowest rounded-lg md:rounded-xl border border-outline-variant shadow-sm p-gutter-md md:p-gutter-xl grid grid-cols-1 md:grid-cols-12 gap-gutter-lg md:gap-gutter-xl items-start">
                 <div class="md:col-span-4 flex flex-col items-center text-center gap-gutter-md md:border-r md:border-outline-variant md:pr-gutter-xl">
                     @if ($researcher->photo)
-                        <img src="/{{ $researcher->photo }}" alt="{{ $researcher->name }}" class="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover border-2 border-primary">
+                        <img src="{{ $researcher->photo_url }}" alt="{{ $researcher->name }}" class="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover border-2 border-primary">
                     @else
                         <span class="w-24 h-24 md:w-32 md:h-32 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center border-2 border-primary">
                             <span class="material-symbols-outlined text-headline-lg" aria-hidden="true">person</span>

@@ -33,6 +33,25 @@ class Researcher extends Model
             ->orderByPivot('author_order');
     }
 
+    public function getPhotoUrlAttribute(): ?string
+    {
+        $path = trim((string) $this->photo);
+
+        if ($path === '') {
+            return null;
+        }
+
+        if (\Illuminate\Support\Str::startsWith($path, ['http://', 'https://'])) {
+            return $path;
+        }
+
+        if (\Illuminate\Support\Str::startsWith($path, ['/', 'images/'])) {
+            return asset($path);
+        }
+
+        return asset('storage/'.$path);
+    }
+
     public function scopeSearch(Builder $query, ?string $term): Builder
     {
         $term = trim((string) $term);

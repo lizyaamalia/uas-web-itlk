@@ -95,7 +95,7 @@
                     @foreach ($news as $item)
                         <x-card variant="elevated" class="h-full">
                             <img
-                                src="/{{ $item->image }}"
+                                src="{{ $item->image_url }}"
                                 alt="{{ $item->title }}"
                                 class="w-full h-40 md:h-48 object-cover"
                             >
