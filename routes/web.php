@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\PublicationController as AdminPublicationController;
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\AnnouncementController;
@@ -28,6 +29,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
     Route::middleware('auth')->group(function () {
         Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
+        Route::resource('publications', AdminPublicationController::class);
         Route::post('/logout', [AdminAuthController::class, 'destroy'])->name('logout');
     });
 });

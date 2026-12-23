@@ -38,6 +38,10 @@
                 >
                     Dashboard
                 </a>
+                <a href="{{ route('admin.publications.index') }}"
+                    class="flex items-center px-3 py-2 rounded-lg text-sm font-medium {{ request()->routeIs('admin.publications.*') ? 'bg-blue-700 text-white' : 'text-slate-200 hover:bg-white/10' }}">
+                     Publikasi
+                </a>
                 <a href="{{ url('/') }}" target="_blank" class="block px-3 py-2.5 rounded-lg text-blue-100 hover:bg-blue-900/60 transition">
                     Lihat Situs Publik ↗
                 </a>
