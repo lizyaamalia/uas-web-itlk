@@ -1,0 +1,21 @@
+Daftar Library & Tech Stack — Portal Akademik ITLK (uas-web-itlk)
+
+[Backend & Framework]
+- PHP 8.3
+- Laravel 13 (MVC Framework)
+- Blade (Templating Engine)
+- Composer (PHP Dependency Manager)
+
+[Frontend & Styling]
+- Tailwind CSS
+- Alpine.js
+- Vite (Asset Bundler)
+- Node.js & npm (JavaScript Dependency Manager)
+
+[Database]
+- PostgreSQL (Supabase — Production / Live)
+- MySQL (Laragon — Local Development)
+
+[Deployment & Tools]
+- Vercel (Hosting & Serverless Deployment)
+- Git & GitHub (Version Control)
