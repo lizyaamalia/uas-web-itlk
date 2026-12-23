@@ -38,9 +38,41 @@
                 >
                     Dashboard
                 </a>
-                <a href="{{ route('admin.publications.index') }}"
-                    class="flex items-center px-3 py-2 rounded-lg text-sm font-medium {{ request()->routeIs('admin.publications.*') ? 'bg-blue-700 text-white' : 'text-slate-200 hover:bg-white/10' }}">
-                     Publikasi
+                <a
+                    href="{{ route('admin.publications.index') }}"
+                    class="block px-3 py-2.5 rounded-lg transition {{ request()->routeIs('admin.publications.*') ? 'bg-blue-900 text-amber-400 font-semibold' : 'text-blue-100 hover:bg-blue-900/60' }}"
+                >
+                    Publikasi
+                </a>
+                <a
+                    href="{{ route('admin.researchers.index') }}"
+                    class="block px-3 py-2.5 rounded-lg transition {{ request()->routeIs('admin.researchers.*') ? 'bg-blue-900 text-amber-400 font-semibold' : 'text-blue-100 hover:bg-blue-900/60' }}"
+                >
+                    Dosen Peneliti
+                </a>
+                <a
+                    href="{{ route('admin.news.index') }}"
+                    class="block px-3 py-2.5 rounded-lg transition {{ request()->routeIs('admin.news.*') ? 'bg-blue-900 text-amber-400 font-semibold' : 'text-blue-100 hover:bg-blue-900/60' }}"
+                >
+                    Berita
+                </a>
+                <a
+                    href="{{ route('admin.announcements.index') }}"
+                    class="block px-3 py-2.5 rounded-lg transition {{ request()->routeIs('admin.announcements.*') ? 'bg-blue-900 text-amber-400 font-semibold' : 'text-blue-100 hover:bg-blue-900/60' }}"
+                >
+                    Pengumuman
+                </a>
+                <a
+                    href="{{ route('admin.study-programs.index') }}"
+                    class="block px-3 py-2.5 rounded-lg transition {{ request()->routeIs('admin.study-programs.*') ? 'bg-blue-900 text-amber-400 font-semibold' : 'text-blue-100 hover:bg-blue-900/60' }}"
+                >
+                    Program Studi
+                </a>
+                <a
+                    href="{{ route('admin.facilities.index') }}"
+                    class="block px-3 py-2.5 rounded-lg transition {{ request()->routeIs('admin.facilities.*') ? 'bg-blue-900 text-amber-400 font-semibold' : 'text-blue-100 hover:bg-blue-900/60' }}"
+                >
+                    Fasilitas
                 </a>
                 <a href="{{ url('/') }}" target="_blank" class="block px-3 py-2.5 rounded-lg text-blue-100 hover:bg-blue-900/60 transition">
                     Lihat Situs Publik ↗

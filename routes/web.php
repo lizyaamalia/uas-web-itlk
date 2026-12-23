@@ -1,6 +1,11 @@
 <?php
 
+use App\Http\Controllers\Admin\AnnouncementController as AdminAnnouncementController;
+use App\Http\Controllers\Admin\FacilityController as AdminFacilityController;
+use App\Http\Controllers\Admin\NewsController as AdminNewsController;
 use App\Http\Controllers\Admin\PublicationController as AdminPublicationController;
+use App\Http\Controllers\Admin\ResearcherController as AdminResearcherController;
+use App\Http\Controllers\Admin\StudyProgramController as AdminStudyProgramController;
 use App\Http\Controllers\Admin\AdminAuthController;
 use App\Http\Controllers\Admin\AdminDashboardController;
 use App\Http\Controllers\AnnouncementController;
@@ -30,6 +35,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('auth')->group(function () {
         Route::get('/', [AdminDashboardController::class, 'index'])->name('dashboard');
         Route::resource('publications', AdminPublicationController::class);
+        Route::resource('researchers', AdminResearcherController::class);
+        Route::resource('news', AdminNewsController::class);
+        Route::resource('announcements', AdminAnnouncementController::class);
+        Route::resource('study-programs', AdminStudyProgramController::class);
+        Route::resource('facilities', AdminFacilityController::class);
         Route::post('/logout', [AdminAuthController::class, 'destroy'])->name('logout');
     });
 });
