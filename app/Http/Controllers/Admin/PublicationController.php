@@ -100,7 +100,7 @@ class PublicationController extends Controller
 
     private function validateData(Request $request, ?int $ignoreId = null): array
     {
-        return $request->validate([
+        $data = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'abstract' => ['nullable', 'string'],
             'year' => ['required', 'integer', 'min:1990', 'max:' . (date('Y') + 1)],
@@ -111,6 +111,10 @@ class PublicationController extends Controller
             'researchers' => ['nullable', 'array'],
             'researchers.*' => ['integer', 'exists:researchers,id'],
         ]);
+
+        $data['abstract'] = $data['abstract'] ?? '';
+
+        return $data;
     }
 
     private function generateUniqueSlug(string $title, ?int $ignoreId = null): string
