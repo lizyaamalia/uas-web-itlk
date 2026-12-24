@@ -1,22 +1,22 @@
-# Prompt Frontend Halaman Publik — Portal Akademik LPPM ITLK
+# Prompt Frontend Halaman Publik — Portal Institut Teknologi Lentera Khatulistiwa (ITLK)
 
-Berdasarkan PRD proyek Portal Akademik LPPM Institut Teknologi Lentera Khatulistiwa (ITLK), buatkan antarmuka frontend (halaman publik) menggunakan Laravel 13 Blade components dan Tailwind CSS dengan ketentuan berikut:
+Berdasarkan `docs/PRD.md` dan `AGENTS.md` proyek Portal Institut Teknologi Lentera Khatulistiwa (ITLK), buatkan antarmuka frontend (halaman publik) menggunakan **Laravel 13 Blade components, Tailwind CSS, dan Alpine.js** dengan ketentuan berikut:
 
 1. Identitas & Desain Visual
-   - Gunakan skema warna konsisten (dominan biru tua / slate dengan aksen amber/kuning dan latar putih/abu terang).
-   - Pastikan tampilan bersih, modern, mudah dibaca, dan responsif di layar desktop maupun mobile.
-   - Sediakan layout utama (navbar dengan navigasi ke semua halaman publik dan tautan login admin, serta footer informasi kampus).
+   - Gunakan skema warna konsisten sesuai desain Stitch: biru `#0B3D91` (dominan), aksen oranye `#F59E0B`, dan latar putih/abu terang, dengan font **Inter**.
+   - Gunakan pendekatan *mobile-first* dan pastikan tampilan bersih, rapi, serta responsif tanpa *overflow* horizontal pada lebar **360 px (mobile)** dan **1366 px (desktop)**.
+   - Sediakan seluruh teks antarmuka dalam bahasa Indonesia.
+   - Sediakan layout utama (navbar dengan navigasi ke halaman publik, menu *hamburger* pada mobile, serta footer informasi kampus).
 
 2. Halaman Publik yang Dibangun
-   - Beranda (`/`): hero section, ringkasan statistik akademik, kartu berita terbaru, pengumuman, dan akses cepat ke publikasi/peneliti.
-   - Publikasi (`/publikasi` & detail): daftar publikasi ilmiah dengan fitur pencarian serta filter berdasarkan Tahun Terbit, Jenis Publikasi, dan Program Studi, plus tautan DOI dan daftar penulis.
-   - Dosen Peneliti (`/peneliti` & detail): daftar profil dosen peneliti dengan foto, program studi, bidang keahlian, dan daftar publikasi terkait.
-   - Berita (`/berita` & detail): kartu berita riset dan kegiatan kampus dengan thumbnail gambar, kategori, tanggal, dan halaman detail artikel.
-   - Pengumuman (`/pengumuman` & detail): daftar pengumuman akademik terbaru dan informasi penting.
-   - Program Studi (`/program-studi` & detail): informasi program studi beserta keterkaitannya dengan dosen peneliti dan publikasi.
-   - Fasilitas (`/fasilitas`): katalog fasilitas/laboratorium kampus lengkap dengan foto dan deskripsi.
+   - **Beranda (`/`):** hero, sambutan rektor, ringkasan statistik akademik (dinamis dari database: jumlah publikasi, dosen peneliti, program studi), 3 berita terbaru, 3 pengumuman, visi-misi, program studi, fasilitas, publikasi terbaru, dan akses cepat ke publikasi/peneliti.
+   - **Publikasi (`/publikasi` & `/publikasi/{slug}`):** daftar publikasi ilmiah dengan paginasi 10, pencarian berdasarkan judul, abstrak, nama penulis, atau DOI, serta filter gabungan berdasarkan Tahun Terbit, Jenis Publikasi, dan Program Studi. Pada halaman mobile, filter dibuat dalam panel buka-tutup (Alpine.js). Halaman detail menampilkan judul, daftar penulis berurutan, tahun, jenis, abstrak, dan tautan DOI/PDF.
+   - **Dosen Peneliti (`/peneliti` & `/peneliti/{slug}`):** direktori dan profil dosen peneliti lengkap dengan foto, program studi, bidang riset, dan daftar publikasi terkait.
+   - **Berita (`/berita` & `/berita/{slug}`):** daftar berita (paginasi) dengan thumbnail gambar, tanggal, dan halaman detail artikel.
+   - **Pengumuman (`/pengumuman`):** daftar pengumuman akademik diurutkan berdasarkan tanggal terbaru.
 
 3. Kebutuhan Teknis
-   - Gunakan data dinamis dari model dan database MySQL (Eloquent).
-   - Gunakan komponen Blade yang dapat digunakan ulang (seperti `news-card` dan `researcher-card`).
-   - Pastikan URL gambar mendukung baik file upload lokal (melalui `asset('storage/...')`) maupun path/URL eksternal.
+   - Gunakan data dinamis dari model Eloquent (MySQL lokal dan kompatibel dengan PostgreSQL Supabase untuk produksi).
+   - Gunakan relasi *many-to-many* `publication_researcher` dengan urutan penulis (`author_order`) serta relasi `study_programs` ke `researchers`.
+   - Buat komponen Blade yang dapat digunakan ulang untuk bagian berulang (seperti kartu publikasi, kartu berita, dan kartu dosen peneliti) dengan ukuran yang seragam dan label jenis publikasi berwarna berbeda.
+   - Pastikan URL gambar mendukung baik file upload lokal (`asset('storage/...')`) maupun path/URL eksternal.
