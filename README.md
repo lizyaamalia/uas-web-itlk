@@ -82,7 +82,7 @@ Pastikan PHP 8.3+, Composer, Node.js, dan MySQL sudah terpasang.
    ```env
    ADMIN_NAME="Admin LPPM ITLK"
    ADMIN_EMAIL=admin.lppm@itlk.ac.id
-   ADMIN_PASSWORD=ITLKAdmin2026!
+   ADMIN_PASSWORD=isi_password_admin_anda
    ```
 
 4. **Generate application key**
@@ -125,9 +125,9 @@ Akun admin dibuat melalui `database/seeders/DatabaseSeeder.php` berdasarkan nila
 |---|---|
 | URL Login | `/admin/login` |
 | Email | `admin.lppm@itlk.ac.id` |
-| Password | `ITLKAdmin2026!` |
+| Password | <isi_sesuai_ADMIN_PASSWORD_di_.env> |
 
-> Pastikan nilai `ADMIN_EMAIL` dan `ADMIN_PASSWORD` pada `.env` lokal sama dengan kredensial di atas sebelum menjalankan `php artisan migrate --seed`.
+> Pastikan nilai ADMIN_EMAIL dan ADMIN_PASSWORD sudah diatur pada .env lokal sebelum menjalankan php artisan migrate --seed.
 
 ## Menjalankan Pengujian Otomatis
 
