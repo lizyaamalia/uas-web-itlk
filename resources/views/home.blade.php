@@ -169,20 +169,12 @@
 
     <section id="program-studi" class="py-gutter-xl md:py-section bg-surface-container-low border-y border-outline-variant">
         <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-gutter-lg">
-            <x-section-heading title="Program Studi Unggulan" subtitle="Pilihan jenjang Sarjana dan Magister terakreditasi unggul.">
-                <x-slot:action>
-                    <a href="#" class="inline-flex items-center gap-gutter-sm font-label text-label-md md:text-label-lg text-primary hover:text-primary-hover">
-                        Lihat Semua Program
-                        <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
-                    </a>
-                </x-slot:action>
-            </x-section-heading>
+            <x-section-heading title="Program Studi Unggulan" subtitle="Pilihan jenjang Sarjana dan Magister terakreditasi unggul." />
             <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md md:gap-gutter-lg items-stretch">
                 @foreach ($programs as $program)
-                    <x-card as="a" href="#" variant="interactive" class="p-gutter-md md:p-gutter-lg h-full justify-between">
+                    <x-card variant="flat" class="p-gutter-md md:p-gutter-lg h-full justify-between">
                         <div class="flex items-center justify-between gap-gutter-sm">
                             <x-badge :variant="Str::startsWith($program->degree, 'Magister') ? 'warning' : 'primary'">{{ $program->degree }}</x-badge>
-                            <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">arrow_forward</span>
                         </div>
                         <div class="hidden md:flex flex-col gap-gutter-sm">
                             <h3 class="font-title text-title-lg text-on-surface">{{ $program->name }}</h3>
