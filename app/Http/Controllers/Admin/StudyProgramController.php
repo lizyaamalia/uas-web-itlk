@@ -77,10 +77,14 @@ class StudyProgramController extends Controller
             ->with('success', 'Program studi berhasil diperbarui.');
     }
 
-    public function destroy(StudyProgram $studyProgram): RedirectResponse
+    public function destroy(StudyProgram $studyProgram)
     {
+        if ($studyProgram->researchers()->exists()) {
+            return back()->with('error', 'Program studi tidak dapat dihapus karena masih memiliki dosen peneliti.');
+        }
+    
         $studyProgram->delete();
-
+    
         return redirect()
             ->route('admin.study-programs.index')
             ->with('success', 'Program studi berhasil dihapus.');
